@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ announcement.title }} - Announcement{% endblock %}
+
+{% block content %}
+<article>
+    <h2>{{ announcement.title }}</h2>
+    <div class="text-muted mb-3">{{ announcement.pub_date }}</div>
+
+    <div id="announcement-content" class="excerpt">
+    <span id="short">{{ announcement.content|truncatechars:300 }}</span>
+    <span id="full" style="display:none">{{ announcement.content }}</span>
+    </div>
+    <p>
+    <button id="read-toggle" class="btn btn-link p-0">Read more</button>
+    </p>
+    <p><a href="{% url 'pages:announcements_list' %}">&larr; Back to list</a></p>
+</article>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Home Page{% endblock %}
+
+{% block content %}
+<div class="py-5 text-center">
+    <h1>WELCOMEEE</h1>
+    <p class="lead">You can click the button below to see the announcements.</p>
+    <p><a class="btn btn-primary" href="{% url 'pages:announcements_list' %}">Browse announcements</a></p>
+</div>
+
+<h3>Recent Announcements</h3>
+<div class="list-group">
+    {% for a in recent %}
+    <a href="{% url 'pages:announcement_detail' a.id %}" class="list-group-item list-group-item-action">
+        <strong>{{ a.title }}</strong>
+        <div class="small text-muted">{{ a.pub_date }}</div>
+    </a>
+    {% empty %}
+    <div class="list-group-item">No announcements yet.</div>
+    {% endfor %}
+</div>
+
+{% endblock %}

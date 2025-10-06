@@ -1,0 +1,32 @@
+.fixed-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+
+body {
+    padding-top: 70px;
+}
+
+.excerpt {
+    white-space: pre-wrap;
+}
+
+.site-footer {
+    height: 35px;
+    color: whitesmoke;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.full-hidden {
+    display: none;
+}
